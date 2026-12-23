@@ -131,3 +131,24 @@ selv, og ikke skriv om dem når de er kommet.
   verifiser, så `main` (der repoet har `dev`). Ingen force push til `main` eller
   `dev`.
 - Hemmeligheter ligger i Doppler.
+
+## Felles utviklingsstandard (Claude Code og Codex)
+
+Kilde: `Myrvoll-Lunde-IT/helge.development-standards`, filen `Regel.txt`. Kjernereglene står her,
+så de gjelder også uten tilgang til det repoet. Prosjektets egne regler gjelder i tillegg;
+ved motstrid gjelder den strengeste.
+
+- Før utvikling: sjekk `git status`, hent siste referanser og se gjennom åpne PR-er og Linear.
+  To agenter skal ikke ha samme oppgave.
+- Egen gren per oppgave, fra oppdatert `origin/master`: `codex/<linear-id>-<beskrivelse>` (Codex)
+  eller `claude/<linear-id>-<beskrivelse>` (Claude). Etablerte grenmønstre i prosjektet respekteres.
+  Egen worktree ved parallelt arbeid.
+- Lever via PR mot `master`.
+- Aldri direkte push til `main`/`master`, force push, destruktiv reset eller automatisk stash. Bevar andres
+  endringer.
+- Ingen produksjonssetting (merge til `main`/`master`, deploy, OTA, databasemigrasjon eller annen endring i
+  produksjon) uten Helges uttrykkelige godkjenning.
+- Hemmeligheter holdes utenfor Git. Databaseendringer skjer med versjonerte migrasjoner; test
+  kundeskille og tilgang, og beskriv tilbakeføring.
+- Test det som er relevant før levering, dokumenter avvik, og oppdater Linear med PR og testresultat.
+  Meld fra om manglende tilgang.
